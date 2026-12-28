@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$n$ points",
+      "id": "points",
+      "lean_fragment": "(n : ℕ) (p : Fin n → ElvPoint)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in convex position",
+      "id": "vertices",
+      "lean_fragment": "∀ i, p i ∉ convexHull ℝ (p '' {j | j ≠ i})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "top-$k$ distances",
+      "id": "ranks",
+      "lean_fragment": "((elvLengths p).filter (fun r => dist (p e.1) (p e.2) < r)).card < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number of top-$k$ distances",
+      "id": "pairs",
+      "lean_fragment": "Finset.univ.filter (fun e => e.1 < e.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at most $kn$",
+      "id": "bound",
+      "lean_fragment": "(elvTop p k).card ≤ k * n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2cb441448b80e905c93a3a605e9246b117682cf",
+  "reading": {
+    "en": {
+      "contribution": "The formulation assigns each length a rank by counting the distinct larger lengths, then counts each qualifying pair once.",
+      "credit": "Erdős, Lovász and Vesztergombi posed the edge problem. Morić and Pritchard give a counting formulation and partial results.",
+      "motivation": "How many sides and diagonals can have one of the longest lengths when ties count in full?",
+      "statement": "Let $P$ consist of $n$ points in convex position in the Euclidean plane. Write $d_1>\\cdots>d_s$ for the distinct distances between different points of $P$. For every integer $1\\le k\\le s$, at most $kn$ unordered pairs of distinct points of $P$ have distance at least $d_k$.",
+      "title": "Counting vertex pairs at the largest distances in a convex polygon"
+    },
+    "zh": {
+      "contribution": "表述以严格更大的不同长度数确定名次，再把每个符合条件的点对计入一次。",
+      "credit": "Erdős、Lovász 和 Vesztergombi 提出了边数问题。Morić 和 Pritchard 给出计数表述和部分结果。",
+      "motivation": "把长度相同的线段全都算上，长度排在前列的边和对角线最多有多少条？",
+      "statement": "设 $P$ 是欧氏平面上处于凸位置的 $n$ 个点组成的集合。把 $P$ 中不同点之间的距离去重后按 $d_1>\\cdots>d_s$ 排列。对每个满足 $1\\le k\\le s$ 的整数 $k$，距离至少为 $d_k$ 的无序异点对至多有 $kn$ 对。",
+      "title": "凸多边形中距离排名靠前的顶点对数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-024553-E296-VertexPairsAtTheLargestDistancesInAConvexPolygon",
+  "review_scope": {
+    "boundary_cases": "Empty sets and singletons have no admissible positive rank. For two points the single pair is within the bound. Three collinear points fail the convex hull test at the middle point. Repeating a point fails injectivity. In a square the first rank counts two diagonals and the second rank counts all six pairs.",
+    "correspondence": {
+      "conclusion": "A pair at the first rank has no strictly larger distance. More generally a pair at any rank has exactly one fewer distinct larger distances than that rank. Having fewer than the cutoff rank above it therefore includes the cutoff itself and all ties. Taking the cardinality after filtering pairs sums their multiplicities.",
+      "correspondence": "Enumerate a convex set in any order to obtain a legal input. Conversely the image of an admissible family is such a set and has the specified size. Relabeling changes the selected orientation but preserves every length and the count. Thus both formulations impose the same inequality for each admissible cutoff.",
+      "definitions": "The point family takes values in the real Euclidean plane. Filtering the product of the index set with itself by strict index order chooses exactly one orientation for every pair of different indices. The finite image under Euclidean distance collapses all ties to one length.",
+      "hypotheses": "Injectivity gives distinct points. Removing a single index before taking the image gives precisely the other points. Being outside their convex hull is the vertex condition. A positive rank up to the number of distinct distances selects an existing length.",
+      "reviewer": "site-review-ZkRuEx-72IvebUiVDoMfuyLlb4GViPut6Ft9dXAvsbc",
+      "scope": "The rank can vary with the set size. All admissible sizes count, without a lower threshold depending on rank. If the sum is extended past the last available rank by zero multiplicities, the bound at the last rank already gives those cases.",
+      "source_statement": "Conjecture 1.2 uses the sum of the multiplicities defined on the previous page. The original graph joins two vertices if their distance is at least the last included length. Its edge count is exactly that sum."
+    },
+    "dependencies": "Mathlib supplies Euclidean distance, convex hulls, finite products, images and filters. No asymptotic bound, computer search result or auxiliary geometric conjecture is assumed.",
+    "domains": "Both size and rank are natural numbers. The metric is Euclidean. Distinct lengths and pairs use separate finite sets. The bound uses natural number multiplication.",
+    "nonvacuity": "In a regular pentagon each vertex is extreme. There are five equal diagonals longer than the five equal sides. The counts five and ten attain the proposed bounds at both admissible ranks.",
+    "preparer": "site-publication-e2cb441448b80e905c93a3a605e9246b117682cf",
+    "reviewer": "site-review-ZkRuEx-72IvebUiVDoMfuyLlb4GViPut6Ft9dXAvsbc",
+    "source_sha256": "9929f9dc4f10d8c483bc273f025277392347ccfdc2dcb7453b298d3f2142aeca",
+    "target_digest": "c496d39e40f1aacc578ab296c57aae9bdc0046fef2fa275c3aa6a3435894c77c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "László Lovász",
+      "Katalin Vesztergombi"
+    ],
+    "locator": "Section 1, page 2, Conjecture 1.2",
+    "path": "README.md",
+    "prior_credit": "Erdős, Lovász and Vesztergombi formulated the edge conjecture. Morić and Pritchard credit Hopf and Pannwitz for the diameter bound and Vesztergombi for the two largest distances together. They improve the general estimate and obtain the conjectured bounds through the fourth rank for sufficiently large sets.",
+    "revision": "e2cb441448b80e905c93a3a605e9246b117682cf",
+    "sha256": "9929f9dc4f10d8c483bc273f025277392347ccfdc2dcb7453b298d3f2142aeca"
+  },
+  "source_digest": "9929f9dc4f10d8c483bc273f025277392347ccfdc2dcb7453b298d3f2142aeca",
+  "sources": {
+    "README.md": {
+      "sha256": "9929f9dc4f10d8c483bc273f025277392347ccfdc2dcb7453b298d3f2142aeca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Hull\nimport Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Image\n\nabbrev ElvPoint := EuclideanSpace ℝ (Fin 2)\n\ndef elvVertices {n : ℕ} (p : Fin n → ElvPoint) : Prop :=\n  Function.Injective p ∧\n    ∀ i, p i ∉ convexHull ℝ (p '' {j | j ≠ i})\n\ndef elvPairs (n : ℕ) : Finset (Fin n × Fin n) :=\n  Finset.univ.filter (fun e => e.1 < e.2)\n\nnoncomputable def elvLengths {n : ℕ} (p : Fin n → ElvPoint) : Finset ℝ :=\n  (elvPairs n).image (fun e => dist (p e.1) (p e.2))\n\nnoncomputable def elvTop {n : ℕ} (p : Fin n → ElvPoint) (k : ℕ) :\n    Finset (Fin n × Fin n) :=\n  (elvPairs n).filter (fun e =>\n    ((elvLengths p).filter (fun r => dist (p e.1) (p e.2) < r)).card < k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Fin n → ElvPoint) (k : ℕ),\n    elvVertices p → 1 ≤ k → k ≤ (elvLengths p).card →\n    (elvTop p k).card ≤ k * n\n",
+    "state": "preparing",
+    "target_digest": "c496d39e40f1aacc578ab296c57aae9bdc0046fef2fa275c3aa6a3435894c77c"
+  },
+  "target_id": "proposition"
+}

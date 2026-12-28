@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Sizes zero and one have no distinct pair and no admissible positive rank. Duplicate labels fail the injectivity hypothesis.",
+      "clause": "points",
+      "conclusion": "The rank-filtered pair count is bounded using the number of distinct points, which is exactly the family size.",
+      "definitions": "The vertex type has exactly n elements. Injectivity makes the finite image an n-element set of distinct points.",
+      "dependencies": "The target uses Mathlib's Euclidean norm metric and finite index types. It assumes no geometric upper bound.",
+      "hypotheses": "The space is the real Euclidean plane realized as the Euclidean function space on two coordinates.",
+      "nonvacuity": "Two different points form a valid set with one admissible distance rank, and a regular pentagon gives two.",
+      "quantifiers": "The Lean target quantifies every natural size and every real Euclidean point family with that many indices.",
+      "scope_and_credit": "This is the planar domain of the printed conjecture and the original large-distance graph question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three distinct points on one line fail at the middle point. Ordinary polygons on a circle give nondegenerate inputs.",
+      "clause": "vertices",
+      "conclusion": "The bound applies to convex-position point sets, exactly the family declared in the source conjecture.",
+      "definitions": "A point of the family is not in the convex hull of the other points, expressing that it is a vertex of the convex hull.",
+      "dependencies": "The convex hull is the standard Mathlib real convex hull. Orienting or labeling a polygon is unnecessary for this condition.",
+      "hypotheses": "The distinctness test accompanies convex independence. All hulls here use real scalars in the same plane.",
+      "nonvacuity": "In a regular pentagon every vertex is exposed by the linear functional taking its inner product with that vertex.",
+      "quantifiers": "The test ranges over every index of the point family and removes that index separately for each convex hull.",
+      "scope_and_credit": "The selected paper uses convex position throughout, and the cited Clemen paper describes the same hull condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diameter has no strictly greater length. At the largest admissible rank all lengths and every pair qualify.",
+      "clause": "ranks",
+      "conclusion": "Checking fewer than k strictly greater lengths selects precisely the k distinct largest lengths with all their equal copies.",
+      "definitions": "A finite image identifies equal distances before measuring the number of strictly greater lengths. The rank is one plus that count.",
+      "dependencies": "The definition relies on the linear order of the real metric values, with a finite filter and cardinality.",
+      "hypotheses": "A positive rank no greater than the distinct-length count has a unique cutoff. This exists by the finite order and was checked in Lean.",
+      "nonvacuity": "The two distinct distances of a regular pentagon give different counts at the two admissible ranks.",
+      "quantifiers": "Every integer rank starting at one and ending at the number of distinct distances has a tested inequality.",
+      "scope_and_credit": "The order is decreasing physical length, as in the fixed paper, and differs from ordering by multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-pairs are absent. All pairs at the cutoff length are included, even if that distance occurs many times.",
+      "clause": "pairs",
+      "conclusion": "The finite pair cardinality equals the sum of the individual distance multiplicities by the proved partition into distance fibers.",
+      "definitions": "The chosen orientation is a bookkeeping device because the Euclidean distance is symmetric.",
+      "dependencies": "Mathlib's finite filter and image cardinality establish the counting equivalence without invoking a geometric theorem.",
+      "hypotheses": "Only members of the strict index-order pair set count, and their distance must meet the cutoff.",
+      "nonvacuity": "A square has two diagonal pairs at its largest distance and four side pairs newly included at the second distance.",
+      "quantifiers": "Every unordered pair of distinct indices appears once using the representative whose first index is smaller.",
+      "scope_and_credit": "The counted pairs correspond to edges of the original graph of large distances and the selected paper's multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n is at most twice the rank plus one, Lean proves the claim directly from the total number of unordered pairs.",
+      "clause": "bound",
+      "conclusion": "The rank-filtered count is at most k times n. Equality is allowed and occurs in the usual odd regular polygon examples.",
+      "definitions": "The comparison is the natural product of the rank and the point count.",
+      "dependencies": "The published weaker all-rank and sharp large-order special cases do not assume or supply the full target.",
+      "hypotheses": "There is no lower order threshold depending on the rank or additional restriction to regular polygons.",
+      "nonvacuity": "For odd n a regular n-gon has n pairs in each of its distinct chord lengths, so each admissible rank attains the coefficient.",
+      "quantifiers": "The same coefficient one must work for every allowed size, every convex-position set and every admissible rank.",
+      "scope_and_credit": "The sharp conjecture is credited to Erdős, Lovász and Vesztergombi and is restated as Conjecture 1.2 by Morić and Pritchard.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "64a4e302e939f61f398ce7b94b4c7375f61a23b86abd0712c1b4dc21a9407caa",
+  "repository": "lean4human/L4H-20261228-024553-E296-VertexPairsAtTheLargestDistancesInAConvexPolygon",
+  "reviewer_operation": "site-review-ZkRuEx-72IvebUiVDoMfuyLlb4GViPut6Ft9dXAvsbc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five audited clauses retain the complete domain of distinct planar points in convex position, all admissible ranks of distinct lengths, exact counting of unordered pairs at those lengths and the rank times size bound. The finite-order and counting equivalences were checked directly against the exact frozen Lean definitions.",
+  "source_digest": "9929f9dc4f10d8c483bc273f025277392347ccfdc2dcb7453b298d3f2142aeca",
+  "target_id": "proposition"
+}
