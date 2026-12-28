@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-024553-E296-VertexPairsAtTheLargestDistancesInAConvexPolygon",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c496d39e40f1aacc578ab296c57aae9bdc0046fef2fa275c3aa6a3435894c77c",
+      "source": {
+        "revision": "e2cb441448b80e905c93a3a605e9246b117682cf",
+        "path": "README.md",
+        "sha256": "9929f9dc4f10d8c483bc273f025277392347ccfdc2dcb7453b298d3f2142aeca",
+        "authors": [
+          "Paul Erdős",
+          "László Lovász",
+          "Katalin Vesztergombi"
+        ],
+        "locator": "Section 1, page 2, Conjecture 1.2",
+        "prior_credit": "Erdős, Lovász and Vesztergombi formulated the edge conjecture. Morić and Pritchard credit Hopf and Pannwitz for the diameter bound and Vesztergombi for the two largest distances together. They improve the general estimate and obtain the conjectured bounds through the fourth rank for sufficiently large sets."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $P$ consist of $n$ points in convex position in the Euclidean plane. Write $d_1>\\cdots>d_s$ for the distinct distances between different points of $P$. For every integer $1\\le k\\le s$, at most $kn$ unordered pairs of distinct points of $P$ have distance at least $d_k$.",
+          "title": "Counting vertex pairs at the largest distances in a convex polygon",
+          "value": "The conjecture would determine the sharp uniform bound on how many pairs can share the longest distance levels, with equality on regular odd polygons."
+        },
+        "zh": {
+          "statement": "设 $P$ 是欧氏平面上处于凸位置的 $n$ 个点组成的集合。把 $P$ 中不同点之间的距离去重后按 $d_1>\\cdots>d_s$ 排列。对每个满足 $1\\le k\\le s$ 的整数 $k$，距离至少为 $d_k$ 的无序异点对至多有 $kn$ 对。",
+          "title": "凸多边形中距离排名靠前的顶点对数上界",
+          "value": "该猜想给出前若干个最大距离合计能出现多少次的统一上界，正奇数边形可达到这个上界。"
+        }
+      }
+    }
+  }
 }
